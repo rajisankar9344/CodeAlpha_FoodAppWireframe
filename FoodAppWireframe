@@ -1,0 +1,167 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class FoodAppWireframe extends JFrame {
+
+    String[] screens = {"Splash", "Home", "Menu", "Cart", "Order Confirmed"};
+    int current = 0;
+    JPanel screenPanel;
+    JLabel pageLabel;
+
+    public FoodAppWireframe() {
+        setTitle("Food Delivery App - Wireframe");
+        setSize(400, 650);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        // Top label
+        pageLabel = new JLabel("Screen: Splash", SwingConstants.CENTER);
+        pageLabel.setFont(new Font("Arial", Font.BOLD, 14));
+        pageLabel.setBackground(new Color(255, 87, 34));
+        pageLabel.setForeground(Color.WHITE);
+        pageLabel.setOpaque(true);
+        pageLabel.setPreferredSize(new Dimension(400, 35));
+        add(pageLabel, BorderLayout.NORTH);
+
+        // Screen panel
+        screenPanel = new JPanel();
+        screenPanel.setBackground(Color.WHITE);
+        showScreen(0);
+        add(screenPanel, BorderLayout.CENTER);
+
+        // Navigation buttons
+        JPanel nav = new JPanel();
+        JButton prev = new JButton("◀ Prev");
+        JButton next = new JButton("Next ▶");
+
+        prev.addActionListener(e -> { if (current > 0) showScreen(--current); });
+        next.addActionListener(e -> { if (current < screens.length - 1) showScreen(++current); });
+
+        nav.add(prev);
+        nav.add(next);
+        add(nav, BorderLayout.SOUTH);
+
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    void showScreen(int index) {
+        screenPanel.removeAll();
+        pageLabel.setText("Screen " + (index + 1) + ": " + screens[index]);
+        screenPanel.setLayout(new BoxLayout(screenPanel, BoxLayout.Y_AXIS));
+        screenPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+
+        switch (index) {
+            case 0 -> { // Splash
+                addLabel(screenPanel, "🍕 FoodBite", 28, Font.BOLD, new Color(255, 87, 34));
+                addLabel(screenPanel, "Delicious food, delivered fast", 13, Font.PLAIN, Color.GRAY);
+                screenPanel.add(Box.createVerticalStrut(20));
+                addButton(screenPanel, "Get Started");
+                addButton(screenPanel, "Sign In");
+            }
+            case 1 -> { // Home
+                addLabel(screenPanel, "📍 Deliver to: Coimbatore", 12, Font.PLAIN, Color.GRAY);
+                addTextField(screenPanel, "🔍  Search restaurants...");
+                screenPanel.add(Box.createVerticalStrut(10));
+                addLabel(screenPanel, "Categories", 14, Font.BOLD, Color.BLACK);
+                addLabel(screenPanel, "🍕 Pizza   🍔 Burger   🍜 Noodles", 13, Font.PLAIN, Color.DARK_GRAY);
+                screenPanel.add(Box.createVerticalStrut(10));
+                addLabel(screenPanel, "Popular Restaurants", 14, Font.BOLD, Color.BLACK);
+                addCard(screenPanel, "🍕 Pizza Palace", "4.8★  |  20-30 min  |  ₹99 delivery");
+                addCard(screenPanel, "🍔 Burger Barn", "4.5★  |  15-25 min  |  Free delivery");
+            }
+            case 2 -> { // Menu
+                addLabel(screenPanel, "← Pizza Palace", 14, Font.BOLD, Color.BLACK);
+                addLabel(screenPanel, "Pizza • Italian  |  4.8★", 11, Font.PLAIN, Color.GRAY);
+                screenPanel.add(Box.createVerticalStrut(10));
+                addCard(screenPanel, "🍕 Margherita - ₹199", "Classic tomato & mozzarella");
+                addCard(screenPanel, "🍕 Pepperoni - ₹249", "Loaded with pepperoni");
+                addCard(screenPanel, "🍕 BBQ Chicken - ₹279", "Smoky BBQ sauce");
+                screenPanel.add(Box.createVerticalStrut(10));
+                addButton(screenPanel, "+ Add to Cart");
+            }
+            case 3 -> { // Cart
+                addLabel(screenPanel, "🛒 My Cart", 16, Font.BOLD, Color.BLACK);
+                screenPanel.add(Box.createVerticalStrut(8));
+                addCard(screenPanel, "Margherita x1", "₹199");
+                addCard(screenPanel, "Pepperoni x2", "₹498");
+                screenPanel.add(Box.createVerticalStrut(10));
+                addLabel(screenPanel, "Subtotal: ₹697", 13, Font.PLAIN, Color.DARK_GRAY);
+                addLabel(screenPanel, "Delivery: ₹99", 13, Font.PLAIN, Color.DARK_GRAY);
+                addLabel(screenPanel, "Total: ₹796", 14, Font.BOLD, new Color(255, 87, 34));
+                screenPanel.add(Box.createVerticalStrut(10));
+                addButton(screenPanel, "Place Order  ₹796");
+            }
+            case 4 -> { // Confirmed
+                screenPanel.add(Box.createVerticalStrut(20));
+                addLabel(screenPanel, "✅", 40, Font.PLAIN, new Color(76, 175, 80));
+                addLabel(screenPanel, "Order Placed!", 20, Font.BOLD, Color.BLACK);
+                addLabel(screenPanel, "Order #FB-20240611", 12, Font.PLAIN, Color.GRAY);
+                screenPanel.add(Box.createVerticalStrut(15));
+                addLabel(screenPanel, "✅ Order Received", 12, Font.PLAIN, new Color(76, 175, 80));
+                addLabel(screenPanel, "🔄 Being Prepared", 12, Font.PLAIN, new Color(255, 152, 0));
+                addLabel(screenPanel, "🛵 Out for Delivery", 12, Font.PLAIN, Color.LIGHT_GRAY);
+                addLabel(screenPanel, "📦 Delivered", 12, Font.PLAIN, Color.LIGHT_GRAY);
+                screenPanel.add(Box.createVerticalStrut(15));
+                addLabel(screenPanel, "ETA: 25–30 minutes", 13, Font.BOLD, new Color(255, 87, 34));
+                screenPanel.add(Box.createVerticalStrut(10));
+                addButton(screenPanel, "Track Order");
+            }
+        }
+
+        screenPanel.revalidate();
+        screenPanel.repaint();
+    }
+
+    void addLabel(JPanel p, String text, int size, int style, Color color) {
+        JLabel l = new JLabel(text);
+        l.setFont(new Font("Arial", style, size));
+        l.setForeground(color);
+        l.setAlignmentX(Component.CENTER_ALIGNMENT);
+        p.add(l);
+        p.add(Box.createVerticalStrut(6));
+    }
+
+    void addButton(JPanel p, String text) {
+        JButton b = new JButton(text);
+        b.setBackground(new Color(255, 87, 34));
+        b.setForeground(Color.WHITE);
+        b.setFont(new Font("Arial", Font.BOLD, 13));
+        b.setFocusPainted(false);
+        b.setAlignmentX(Component.CENTER_ALIGNMENT);
+        b.setMaximumSize(new Dimension(220, 38));
+        p.add(b);
+        p.add(Box.createVerticalStrut(8));
+    }
+
+    void addTextField(JPanel p, String hint) {
+        JTextField tf = new JTextField(hint);
+        tf.setForeground(Color.GRAY);
+        tf.setFont(new Font("Arial", Font.PLAIN, 12));
+        tf.setMaximumSize(new Dimension(320, 32));
+        p.add(tf);
+        p.add(Box.createVerticalStrut(8));
+    }
+
+    void addCard(JPanel p, String title, String sub) {
+        JPanel card = new JPanel(new GridLayout(2, 1));
+        card.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(new Color(220, 220, 220)),
+            BorderFactory.createEmptyBorder(6, 10, 6, 10)
+        ));
+        card.setMaximumSize(new Dimension(320, 52));
+        card.setBackground(new Color(255, 250, 245));
+        JLabel t = new JLabel(title);
+        t.setFont(new Font("Arial", Font.BOLD, 12));
+        JLabel s = new JLabel(sub);
+        s.setFont(new Font("Arial", Font.PLAIN, 11));
+        s.setForeground(Color.GRAY);
+        card.add(t); card.add(s);
+        p.add(card);
+        p.add(Box.createVerticalStrut(8));
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(FoodAppWireframe::new);
+    }
+}
